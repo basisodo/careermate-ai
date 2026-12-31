@@ -32,7 +32,7 @@ export default function DashboardPage() {
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
       !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("your-project-id")
   );
-  const openaiReady = Boolean(process.env.OPENAI_API_KEY);
+  const geminiReady = Boolean(process.env.GEMINI_API_KEY);
   const gmailReady = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
   return (
@@ -72,9 +72,9 @@ export default function DashboardPage() {
           <div className="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
             <Cpu className="w-5 h-5 text-indigo-600 mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-medium text-slate-900">OpenAI API (Matching &amp; Docs)</p>
-              <p className={`text-xs mt-0.5 font-medium ${openaiReady ? "text-emerald-600" : "text-amber-600"}`}>
-                {openaiReady ? "Configured" : "Setup Required (Phase 3–4)"}
+              <p className="text-sm font-medium text-slate-900">Gemini AI (Matching &amp; Docs)</p>
+              <p className={`text-xs mt-0.5 font-medium ${geminiReady ? "text-emerald-600" : "text-amber-600"}`}>
+                {geminiReady ? "Configured" : "Setup Required (Phase 3–4)"}
               </p>
             </div>
           </div>
