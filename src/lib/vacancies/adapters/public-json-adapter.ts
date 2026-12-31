@@ -20,17 +20,17 @@ export class PublicJsonVacancyAdapter implements VacancySourceAdapter {
 
       const json = await res.json();
 
-      // Remotive format: { jobs: [...] }
+      // Remotive & Jobicy format: { jobs: [...] }
       if (Array.isArray(json.jobs)) {
-        return json.jobs.slice(0, 15).map((job: Record<string, unknown>): DiscoveredVacancy => ({
+        return json.jobs.slice(0, 20).map((job: Record<string, unknown>): DiscoveredVacancy => ({
           external_id: String(job.id || ""),
-          title: String(job.title || "Untitled"),
-          employer: String(job.company_name || config.name),
-          province: String(job.candidate_required_location || "Remote / Worldwide"),
-          employment_type: String(job.job_type || "Full-time"),
+          title: String(job.title || job.jobTitle || "Untitled"),
+          employer: String(job.company_name || job.companyName || config.name),
+          province: String(job.candidate_required_location || job.jobGeo || "South Africa"),
+          employment_type: String(job.job_type || (Array.isArray(job.jobType) ? job.jobType.join(", ") : job.jobType) || "Full-time"),
           salary_text: job.salary ? String(job.salary) : undefined,
           original_url: String(job.url || config.base_url),
-          published_at: job.publication_date ? String(job.publication_date) : undefined,
+          published_at: job.publication_date || job.pubDate ? String(job.publication_date || job.pubDate) : undefined,
           verification_status: "verified",
         }));
       }
