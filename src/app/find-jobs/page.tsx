@@ -41,11 +41,18 @@ export default function FindJobsPage() {
     setLoading(true);
     setStatusMsg(null);
     try {
-      const res = await fetch("/api/vacancies/discover", { method: "POST" });
+      const res = await fetch("/api/vacancies/discover", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, province, empType }),
+      });
       const data = await res.json();
       setVacancies(data.vacancies || []);
+      const sourceSummary = (data.sources || [])
+        .map((s: { source: string; count: number; status: string }) => `${s.source}: ${s.count} (${s.status})`)
+        .join(" | ");
       setStatusMsg(
-        `Checked ${data.sources?.length || 0} source(s). Found ${data.unique_total || 0} unique item(s).`
+        `Checked ${data.sources?.length || 0} source(s). Found ${data.unique_total || 0} unique item(s). ${sourceSummary ? `[${sourceSummary}]` : ""}`
       );
     } catch {
       setStatusMsg("Discovery request failed. Please check network or source availability.");
