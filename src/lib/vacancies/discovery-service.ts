@@ -36,8 +36,51 @@ export function resolveVerificationStatus(
   return v.verification_status;
 }
 
+const SA_KEYWORDS = [
+  "south africa",
+  "nationwide",
+  "gauteng",
+  "western cape",
+  "kwazulu-natal",
+  "eastern cape",
+  "free state",
+  "limpopo",
+  "mpumalanga",
+  "north west",
+  "northern cape",
+  "johannesburg",
+  "cape town",
+  "pretoria",
+  "durban",
+  "tshwane",
+  "ekurhuleni",
+  "gqeberha",
+  "bloemfontein",
+  "polokwane",
+  "nelspruit",
+  "mbombela",
+  "kimberley",
+  "dpsa",
+  ".gov.za",
+  ".co.za",
+];
+
+export function isSouthAfricaOpportunity(v: DiscoveredVacancy): boolean {
+  const haystack = [
+    v.province || "",
+    v.location || "",
+    v.employer || "",
+    v.original_url || "",
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  return SA_KEYWORDS.some((kw) => haystack.includes(kw));
+}
+
 /**
- * Deduplicates a list of discovered vacancies in-memory by content_hash.
+ * Deduplicates a list of discovered vacancies in-memory by content_hash
+ * and restricts results to South Africa-based opportunities.
  */
 export function deduplicateVacancies(
   vacancies: DiscoveredVacancy[]
@@ -46,6 +89,7 @@ export function deduplicateVacancies(
   const result: Array<DiscoveredVacancy & { content_hash: string }> = [];
 
   for (const v of vacancies) {
+    if (!isSouthAfricaOpportunity(v)) continue;
     const hash = computeVacancyHash(v);
     if (seen.has(hash)) continue;
     seen.add(hash);
