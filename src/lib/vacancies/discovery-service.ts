@@ -63,6 +63,10 @@ const SA_KEYWORDS = [
   "dpsa",
   ".gov.za",
   ".co.za",
+  "africa",
+  "emea",
+  "worldwide",
+  "anywhere",
 ];
 
 export function isSouthAfricaOpportunity(v: DiscoveredVacancy): boolean {
