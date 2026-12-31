@@ -22,7 +22,7 @@ export class PublicJsonVacancyAdapter implements VacancySourceAdapter {
 
       // Remotive & Jobicy format: { jobs: [...] }
       if (Array.isArray(json.jobs)) {
-        return json.jobs.slice(0, 20).map((job: Record<string, unknown>): DiscoveredVacancy => ({
+        return json.jobs.map((job: Record<string, unknown>): DiscoveredVacancy => ({
           external_id: String(job.id || ""),
           title: String(job.title || job.jobTitle || "Untitled"),
           employer: String(job.company_name || job.companyName || config.name),
@@ -37,7 +37,7 @@ export class PublicJsonVacancyAdapter implements VacancySourceAdapter {
 
       // Arbeitnow format: { data: [...] }
       if (Array.isArray(json.data)) {
-        return json.data.slice(0, 15).map((job: Record<string, unknown>): DiscoveredVacancy => ({
+        return json.data.map((job: Record<string, unknown>): DiscoveredVacancy => ({
           external_id: String(job.slug || ""),
           title: String(job.title || "Untitled"),
           employer: String(job.company_name || config.name),
